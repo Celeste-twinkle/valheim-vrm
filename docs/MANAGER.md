@@ -1,6 +1,6 @@
 # Valheim VRM Manager
 
-**Windows 10/11 x64** · [Download the portable EXE](https://github.com/Celeste-twinkle/valheim-vrm/releases/download/v2.0.7-fork.1/ValheimVRM-Manager-2.0.7-win-x64.exe)
+**Windows 10/11 x64** · [Download the portable EXE](https://github.com/Celeste-twinkle/valheim-vrm/releases/download/v2.0.8-fork.1/ValheimVRM-Manager-2.0.8-win-x64.exe)
 
 1. Close Valheim or stop the dedicated server. Run the manager. It detects Steam libraries and remembers the client and dedicated server paths independently. You can also type a path or choose it using **浏览**.
 2. On **客户端**, click **安装** next to **客户端模组**. A player hosting through **Start server** can also install **联机同步服务端** in the same game directory. For a Windows dedicated server, switch to **专用服务器** and install the sync addon there.

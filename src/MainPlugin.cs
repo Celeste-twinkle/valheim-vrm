@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using BepInEx;
+using BepInEx.Configuration;
 using HarmonyLib;
 using System.Reflection;
 using UnityEngine;
@@ -43,7 +44,9 @@ namespace ValheimVRM
                     "Share hidden/visible avatar parts with other players. Older clients safely ignore these settings."),
                 Config.Bind("AvatarSync", "ApplyRemotePartVisibility", true,
                     "Apply hidden/visible part settings received from other players."));
-            gameObject.AddComponent<OutfitSwitcher>();
+            gameObject.AddComponent<OutfitSwitcher>().Initialize(
+                Config.Bind("UI", "AvatarPickerHotkey", new KeyboardShortcut(KeyCode.F8),
+                    "Toggle the VRM avatar picker. List the main key first (e.g. F9 + LeftShift). Use None to disable the shortcut."));
             gameObject.AddComponent<AvatarResidency>();
             gameObject.AddComponent<AvatarBloomController>();
             gameObject.AddComponent<AvatarDepthController>();

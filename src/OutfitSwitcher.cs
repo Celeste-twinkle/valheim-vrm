@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
+using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 using ValheimVRM.Sync;
@@ -24,6 +25,8 @@ namespace ValheimVRM
         Font font;
         GUIStyle windowStyle;
         Texture2D windowBackground;
+        ConfigEntry<KeyboardShortcut> menuShortcut;
+        int escapeCloseFrame = -1;
         string loadingName;
         bool physicsDirty;
         bool brightnessDirty;
@@ -36,6 +39,11 @@ namespace ValheimVRM
         }
         bool Chinese => Localization.instance != null && Localization.instance.GetSelectedLanguage() == "Chinese";
         string Text(string english, string chinese) => Chinese ? chinese : english;
+
+        internal bool BlocksGameInput => MenuOpen || escapeCloseFrame == Time.frameCount;
+        internal string MenuTitle => Text("VRM avatars", "VRM 人物外观");
+
+        internal void Initialize(ConfigEntry<KeyboardShortcut> shortcut) => menuShortcut = shortcut;
 
         void Awake()
         {
@@ -256,12 +264,41 @@ namespace ValheimVRM
 
         public void SetMenuOpen(bool value)
         {
-            if (!value) { SaveBrightnessOptions(); SavePhysicsOptions(); SaveHeightOptions(); SaveCalibrationOptions(); ApplyPendingModelHeight(); }
-            MenuOpen = value && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && !Player.m_localPlayer.InIntro();
+            MenuOpen = value && CanUseMenu();
+            if (!MenuOpen) { SaveBrightnessOptions(); SavePhysicsOptions(); SaveHeightOptions(); SaveCalibrationOptions(); ApplyPendingModelHeight(); }
             if (!MenuOpen) return;
             float width = Mathf.Min(500, Screen.width - 20);
             float height = Mathf.Min(640, Screen.height - 20);
             window = new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height);
+        }
+
+        static bool CanUseMenu()
+        {
+            var player = Player.m_localPlayer;
+            return Settings.globalSettings.EnableAvatarPicker && player != null && !player.IsDead() &&
+                !player.InIntro() && !player.InCutscene() && !player.IsTeleporting();
+        }
+
+        static bool IsOtherInputActive()
+        {
+            return Menu.IsVisible() || global::Console.IsVisible() || TextInput.IsVisible() || Minimap.IsOpen() ||
+                (Chat.instance != null && Chat.instance.HasFocus());
+        }
+
+        internal void OpenFromInventory(InventoryGui inventory)
+        {
+            if (MenuOpen || IsOtherInputActive()) return;
+            SetMenuOpen(true);
+            if (MenuOpen) inventory.Hide();
+        }
+
+        bool ShortcutPressed()
+        {
+            var shortcut = menuShortcut?.Value ?? KeyboardShortcut.Empty;
+            if (shortcut.MainKey == KeyCode.None || !ZInput.GetKeyDown(shortcut.MainKey, false)) return false;
+            foreach (var modifier in shortcut.Modifiers)
+                if (!ZInput.GetKey(modifier, false)) return false;
+            return true;
         }
 
         void Update()
@@ -271,18 +308,22 @@ namespace ValheimVRM
             if (physicsDirty && GUIUtility.hotControl == 0) SavePhysicsOptions();
             if (heightDirty.Count > 0 && GUIUtility.hotControl == 0) SaveHeightOptions();
             if (AvatarCalibrationOptions.Current.Dirty && GUIUtility.hotControl == 0) SaveCalibrationOptions();
-            if (Player.m_localPlayer == null || Player.m_localPlayer.IsDead() || !Settings.globalSettings.EnableAvatarPicker)
-            {
-                MenuOpen = false;
-                return;
-            }
-            if (ZInput.GetKeyDown(KeyCode.F8, false))
+            if (!CanUseMenu())
             {
                 if (MenuOpen) SetMenuOpen(false);
-                else if (!InventoryGui.IsVisible() && !Menu.IsVisible() && !global::Console.IsVisible() &&
-                    (Chat.instance == null || !Chat.instance.HasFocus())) SetMenuOpen(true);
+                return;
             }
-            if (MenuOpen && ZInput.GetKeyDown(KeyCode.Escape, false)) SetMenuOpen(false);
+            if (MenuOpen && ZInput.GetKeyDown(KeyCode.Escape, false))
+            {
+                // Valheim's pause menu can read the same Escape press later this frame.
+                escapeCloseFrame = Time.frameCount;
+                SetMenuOpen(false);
+            }
+            else if (ShortcutPressed() && !IsOtherInputActive())
+            {
+                if (MenuOpen) SetMenuOpen(false);
+                else if (!InventoryGui.IsVisible()) SetMenuOpen(true);
+            }
         }
 
         void OnGUI()
@@ -310,7 +351,9 @@ namespace ValheimVRM
                         state.textColor = Color.white;
                     }
                 }
-                window = GUI.Window(0x56524d38, window, DrawWindow, Text("VRM avatars · F8", "VRM 人物外观 · F8"), windowStyle);
+                var shortcut = menuShortcut?.Value ?? KeyboardShortcut.Empty;
+                string title = shortcut.MainKey == KeyCode.None ? MenuTitle : MenuTitle + " · " + shortcut;
+                window = GUI.Window(0x56524d38, window, DrawWindow, title, windowStyle);
             }
             finally { GUI.skin.font = previousFont; GUI.color = previousColor; GUI.backgroundColor = previousBackground; }
         }
@@ -533,7 +576,7 @@ namespace ValheimVRM
     {
         static void Postfix(ref bool __result)
         {
-            if (OutfitSwitcher.Instance != null && OutfitSwitcher.Instance.MenuOpen) __result = true;
+            if (OutfitSwitcher.Instance != null && OutfitSwitcher.Instance.BlocksGameInput) __result = true;
         }
     }
 }

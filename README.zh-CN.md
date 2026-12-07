@@ -22,7 +22,7 @@
 
 将英灵神殿角色替换为自己的 VRM 人形模型，游戏内按 **F8** 切换。可以只在本机生效，也可以安装独立服务器插件，让其他玩家看到各自选择的模型。
 
-**当前客户端／服务端发布版：2.0.7** · 游戏功能基线验证环境：Valheim **1.0.20 / 1.0.12**、Windows x64、Unity 6000.0.75f1、BepInEx **5.4.23.5 / 5.4.23.3**、D3D11。
+**当前客户端／服务端发布版：2.0.8** · 游戏功能基线验证环境：Valheim **1.0.20 / 1.0.12**、Windows x64、Unity 6000.0.75f1、BepInEx **5.4.23.5 / 5.4.23.3**、D3D11。
 
 [下载 Release](https://github.com/Celeste-twinkle/valheim-vrm/releases/latest) · [发布版源码](https://github.com/Celeste-twinkle/valheim-vrm/tree/codex/public-release) · [更新记录](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/release-notes.md)
 
@@ -50,10 +50,10 @@
 
 | 使用场景 | 安装内容 |
 | --- | --- |
-| 玩家客户端，含单人、本地外观和联机外观 | BepInEx 5 + `ValheimVRM-2.0.7.zip` + 自备 `.vrm`。 |
-| 专用服务器，需要同步玩家外观 | BepInEx 5 + `ValheimVRM-Server-2.0.7.zip`；无需模型或客户端依赖。 |
+| 玩家客户端，含单人、本地外观和联机外观 | BepInEx 5 + `ValheimVRM-2.0.8.zip` + 自备 `.vrm`。 |
+| 专用服务器，需要同步玩家外观 | BepInEx 5 + `ValheimVRM-Server-2.0.8.zip`；无需模型或客户端依赖。 |
 | 通过游戏“启动服务器”的房主，需要外观同步 | 在房主游戏目录安装客户端包和服务器包；其他玩家按客户端方式安装。 |
-| 仅下载源码 | `ValheimVRM-2.0.7-source.zip` 用于开发，不能代替编译好的插件包。 |
+| 仅下载源码 | `ValheimVRM-2.0.8-source.zip` 用于开发，不能代替编译好的插件包。 |
 
 公开客户端、服务器 ZIP 均不附带 BepInEx。前置加载器与依赖来源见[详细安装说明](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/docs/INSTALL.zh-CN.md)。
 
@@ -75,8 +75,8 @@
 1. 正常退出游戏。尚未安装 BepInEx 5 时先安装加载器，启动一次游戏后退出。
 2. 将**完整客户端 ZIP**解压到 `valheim.exe` 所在目录，合并 `BepInEx` 和 `valheim_Data`。不能只复制 `ValheimVRM.dll`。
 3. 在游戏根目录创建 `ValheimVRM`，把自己的 `.vrm` 直接放进去。一个模型就能使用。
-4. 启动游戏，进入世界后关闭聊天、物品栏等菜单，按 **F8** 选择模型。
-5. 在 `BepInEx/LogOutput.log` 中确认加载的是 **ValheimVRM 2.0.7**。
+4. 启动游戏并进入世界。按 **F8**（默认），或打开 **Tab** 物品栏，点击右上角的 **VRM** 按钮，然后选择模型。
+5. 在 `BepInEx/LogOutput.log` 中确认加载的是 **ValheimVRM 2.0.8**。
 
 ```text
 Valheim/
@@ -108,6 +108,7 @@ Valheim/
 | 文件／目录 | 用途 | 谁创建 |
 | --- | --- | --- |
 | `ValheimVRM/*.vrm` | 模型文件；至少准备一个供选择。 | 用户放入。 |
+| `BepInEx/config/com.yoship1639.plugins.valheimvrm.cfg` | `[UI]` 下的 `AvatarPickerHotkey` 设置面板热键。 | BepInEx 在插件加载时生成。 |
 | `BepInEx/config/ValheimVRM/avatar_selections.json` | 各游戏角色的模型选择。 | Mod 保存选择时生成。 |
 | `BepInEx/config/ValheimVRM/avatar_heights.json` | 各本机游戏角色的外观身高，默认 2 米。 | 应用身高滑块时由 Mod 保存。 |
 | `BepInEx/config/ValheimVRM/avatar_calibration.json` | 按模型保存的动作三轴偏移、左／右／双手及背负装备缩放与偏移。 | 保存 F8 校准滑块时生成。 |
@@ -115,7 +116,7 @@ Valheim/
 | `BepInEx/config/ValheimVRM/physics_options.json` | 自己角色的物理摆动权重；同步时发送给观察者。 | Mod 保存滑块设置时生成。 |
 | `BepInEx/config/ValheimVRM/rendering_options.json` | 本机渲染开关。 | Mod 修改选项时生成。 |
 | `BepInEx/config/ValheimVRM/settings_模型名.txt` | 可选模型缩放、偏移、装备等参数。 | 保存 F8 高度微调时自动创建；其他参数可手动填写。 |
-| `BepInEx/config/ValheimVRM/global_settings.txt` | 可选全局参数，如是否启用 F8 菜单。 | 用户手动创建，不会自动生成。 |
+| `BepInEx/config/ValheimVRM/global_settings.txt` | 可选全局参数，如是否启用人物外观菜单。 | 用户手动创建，不会自动生成。 |
 | `BepInEx/plugins/ValheimVRM/` | 插件、着色器、说明、示例和许可证。 | 解压插件包。 |
 
 例如模型为 `MyAvatar.vrm`，可复制插件目录里的 `settings_Example.txt.example`，改名为 `settings_MyAvatar.txt` 并放到上述配置目录。也可新建纯文本文件，只写需要修改的参数：
@@ -131,7 +132,14 @@ ModelOffsetY=0
 
 ## F8 人物外观菜单
 
-进入世界且角色存活时使用 F8；F8、Esc 或“关闭”退出。中文游戏显示中文，其余语言显示英文。
+进入世界且角色存活时，按默认的 **F8**，或在 **Tab** 物品栏右上角的原生按钮栏点击 **VRM**。再次按热键、按 **Esc** 或点击“关闭”可退出。中文游戏显示中文，其余语言显示英文。
+
+更换热键时，退出游戏，在上表的 BepInEx 配置文件中修改以下设置，再启动游戏。组合键按主键在前的格式填写，例如 `F9 + LeftShift`。设为 `None` 时只使用物品栏按钮。`EnableAvatarPicker=false` 会禁用两个入口。
+
+```ini
+[UI]
+AvatarPickerHotkey = F8
+```
 
 - 点击模型切换；选择按角色保存，重启和死亡复活后恢复。导入失败会提示错误并保留先前可用外观。
 - 启动游戏时自动扫描一次模型目录；启动后不会自动扫描。增删模型后点“刷新列表”，替换同名模型文件或修改 TXT 后重启游戏。
@@ -253,7 +261,7 @@ VRM 0.x／1.0 MToon 均不应用该配置，现有模型配置继续保持 `Mode
 
 ### 服务端怎么安装
 
-在专用服务器上安装 BepInEx 5，停止服务器，将完整 `ValheimVRM-Server-2.0.7.zip` 解压到服务器根目录，再按原启动方式启动：
+在专用服务器上安装 BepInEx 5，停止服务器，将完整 `ValheimVRM-Server-2.0.8.zip` 解压到服务器根目录，再按原启动方式启动：
 
 ```text
 专用服务器目录/
@@ -297,7 +305,7 @@ A 选择模型 1、B 选择模型 2，其他客户端看到的就是 A = 模型 
 
 | 现象 | 检查方法 |
 | --- | --- |
-| F8 无法打开 | 进入世界、保持角色存活并关闭其他菜单；确认没有设置 `EnableAvatarPicker=false`，检查插件加载日志。 |
+| 人物外观面板无法打开 | 进入世界并保持角色存活，确认 `AvatarPickerHotkey` 的设置，或点击 Tab 物品栏里的 VRM。检查 `EnableAvatarPicker` 和插件加载日志。 |
 | 列表为空／刚放入的模型不显示 | `.vrm` 必须直接位于模型目录；`.unitypackage` 不能直接使用。点“刷新列表”，自定义启动脚本需检查工作目录，扫描异常见日志。 |
 | 缺少 `settings_*.txt` 或 JSON | 不影响正常加载；TXT 可选；保存 F8 高度微调时会自动创建当前模型的 TXT，JSON 在保存相应选项时自动生成。 |
 | 自己换装了，好友看不到 | 检查服务器插件、双方 F8 同步状态，以及接收方是否具有相同名称和内容的模型文件。服务器不自动下载模型给玩家。 |
@@ -339,7 +347,7 @@ dotnet run --project tests/AvatarSyncTests -c Release
 powershell -NoProfile -File tools/Build-ServerPackage.ps1 -ValheimPath $env:VALHEIM_INSTALL_PATH
 ```
 
-输出为 `release/ValheimVRM-2.0.7.zip` 和 `release/ValheimVRM-Server-2.0.7.zip`。客户端构建会清理 release 目录，应先构建客户端，再打服务器包。默认不安装到游戏；只有显式传入 `-p:InstallToGame=true` 才安装。必须完整构建以嵌入渲染资源，不能用 `-t:Compile` 输出代替发布包。
+输出为 `release/ValheimVRM-2.0.8.zip` 和 `release/ValheimVRM-Server-2.0.8.zip`。客户端构建会清理 release 目录，应先构建客户端，再打服务器包。默认不安装到游戏；只有显式传入 `-p:InstallToGame=true` 才安装。必须完整构建以嵌入渲染资源，不能用 `-t:Compile` 输出代替发布包。
 
 [着色器重建](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/shaders/README.md) · [依赖来源与许可证](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/Libs/README.md) · [项目许可证](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/LICENSE) · [问题反馈](https://github.com/Celeste-twinkle/valheim-vrm/issues)
 

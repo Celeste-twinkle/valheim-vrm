@@ -1,6 +1,6 @@
 # Valheim VRM 管理器
 
-**Windows 10/11 x64** · [下载便携 EXE](https://github.com/Celeste-twinkle/valheim-vrm/releases/download/v2.0.7-fork.1/ValheimVRM-Manager-2.0.7-win-x64.exe)
+**Windows 10/11 x64** · [下载便携 EXE](https://github.com/Celeste-twinkle/valheim-vrm/releases/download/v2.0.8-fork.1/ValheimVRM-Manager-2.0.8-win-x64.exe)
 
 1. 退出游戏或停止专用服务器，双击打开管理器。它会搜索 Steam 库并分别记住客户端和专用服务器目录。SteamCMD 等自定义目录可以直接填写，也可以点 **浏览**。
 2. 在 **客户端** 中点击 **客户端模组** 旁边的 **安装**。通过游戏内“启动服务器”开房的玩家，可在同一客户端目录再装 **联机同步服务端**。Windows 专用服务器切换到 **专用服务器** 后安装同步组件。

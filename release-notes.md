@@ -1,3 +1,30 @@
+## 2.0.8 — 可配置外观面板热键与 Tab 原生入口
+
+进入世界后，按默认的 **F8** 或点击物品栏里的 **VRM**，即可打开人物外观面板。
+
+### 呼出快捷键
+
+首次加载插件后，退出游戏，编辑 `BepInEx/config/com.yoship1639.plugins.valheimvrm.cfg` 中的设置，然后重新启动游戏。
+
+```ini
+[UI]
+AvatarPickerHotkey = F8
+```
+
+可以填单键（如 `F9`）或组合键（如 `F9 + LeftShift`，先按住 Shift 再按 F9）。设为 `None` 时，仍可用物品栏按钮打开面板。面板打开后，再按热键、按 **Esc** 或点击「关闭」即可退出。
+
+### 游戏内 VRM 按钮
+
+按 **Tab** 打开物品栏，点击右上角原生按钮栏最右侧的 **VRM**。点击后会收起物品栏并打开人物外观面板。要同时禁用热键和按钮，在 `BepInEx/config/ValheimVRM/global_settings.txt` 中设置 `EnableAvatarPicker=false`，然后重启游戏。
+
+![Tab 物品栏右上角的 VRM 按钮](https://raw.githubusercontent.com/Celeste-twinkle/valheim-vrm/v2.0.8-fork.1/img/avatar-picker-inventory.png)
+
+### 安装与升级
+
+- Windows 用户可用 `ValheimVRM-Manager-2.0.8-win-x64.exe` 安装或升级。已有 BepInEx 5 的客户端也可退出游戏后，把 `ValheimVRM-2.0.8.zip` 解压到游戏根目录。
+- 这两种面板入口都在客户端运行。已安装 2.0.7 同步插件的服务器可以继续使用。
+- 在 Valheim 1.0.32 上验证了默认 F8、自定义组合键、Tab 物品栏按钮和 Esc 关闭。
+
 ## 2.0.7 - Portable Windows manager
 
 - Detect Valheim and its dedicated server in Steam libraries. Each target also accepts a manually entered directory.

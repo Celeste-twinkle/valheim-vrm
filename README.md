@@ -22,7 +22,7 @@
 
 Replace Valheim characters with your own humanoid VRM avatars and switch them with **F8**. Use it locally or install the separate server addon so players can see one another's selected avatars.
 
-**Current client/server release: 2.0.7** · Gameplay baseline tested with Valheim **1.0.20 / 1.0.12**, Windows x64, Unity 6000.0.75f1, BepInEx **5.4.23.5 / 5.4.23.3**, D3D11.
+**Current client/server release: 2.0.8** · Gameplay baseline tested with Valheim **1.0.20 / 1.0.12**, Windows x64, Unity 6000.0.75f1, BepInEx **5.4.23.5 / 5.4.23.3**, D3D11.
 
 [Download Release](https://github.com/Celeste-twinkle/valheim-vrm/releases/latest) · [Release source](https://github.com/Celeste-twinkle/valheim-vrm/tree/codex/public-release) · [Changelog](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/release-notes.md)
 
@@ -51,10 +51,10 @@ Avatar authors can add optional GPU fur using the [fur extension integration spe
 
 | Use case | Install |
 | --- | --- |
-| Player client: single-player, local appearance or synchronized appearance | BepInEx 5 + `ValheimVRM-2.0.7.zip` + your own `.vrm` files. |
-| Dedicated server that synchronizes avatars | BepInEx 5 + `ValheimVRM-Server-2.0.7.zip`; no avatars or client dependencies needed. |
+| Player client: single-player, local appearance or synchronized appearance | BepInEx 5 + `ValheimVRM-2.0.8.zip` + your own `.vrm` files. |
+| Dedicated server that synchronizes avatars | BepInEx 5 + `ValheimVRM-Server-2.0.8.zip`; no avatars or client dependencies needed. |
 | Player hosting through **Start server**, with avatar synchronization | Both client and server packages on the host; other players use the client package. |
-| Source development | `ValheimVRM-2.0.7-source.zip` contains source, not an installable plugin. |
+| Source development | `ValheimVRM-2.0.8-source.zip` contains source, not an installable plugin. |
 
 Neither public runtime ZIP includes BepInEx. See the [installation guide](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/docs/INSTALL.md) for the loader and dependency provenance.
 
@@ -74,8 +74,8 @@ The separately shared **local Windows x64 bundles** `09_ValheimVRM_2.0.2_完整�
 1. Exit Valheim. If necessary, install BepInEx 5, launch the game once, then exit.
 2. Extract the **complete client ZIP** beside `valheim.exe`, merging `BepInEx` and `valheim_Data`. Copying only `ValheimVRM.dll` is insufficient.
 3. Create `ValheimVRM` in the game root and add `.vrm` files directly inside. One model is enough.
-4. Start the game, enter a world, close chat/inventory and other menus, then press **F8** and select a model.
-5. Confirm **ValheimVRM 2.0.7** loads in `BepInEx/LogOutput.log`.
+4. Start the game and enter a world. Press **F8** (the default) or open the **Tab** inventory and click **VRM** in the upper-right button row. Then select a model.
+5. Confirm **ValheimVRM 2.0.8** loads in `BepInEx/LogOutput.log`.
 
 ```text
 Valheim/
@@ -109,6 +109,7 @@ Paths below are relative to the game root. Missing optional files or an absent c
 | File / directory | Purpose | Created by |
 | --- | --- | --- |
 | `ValheimVRM/*.vrm` | Avatars; provide at least one to select. | The user. |
+| `BepInEx/config/com.yoship1639.plugins.valheimvrm.cfg` | `AvatarPickerHotkey` under `[UI]` sets the picker shortcut. | BepInEx when the plugin loads. |
 | `BepInEx/config/ValheimVRM/avatar_selections.json` | Model choices per game character. | The mod when saving a selection. |
 | `BepInEx/config/ValheimVRM/avatar_heights.json` | Visual height per local game character (default 2 m). | The mod when applying the height slider. |
 | `BepInEx/config/ValheimVRM/avatar_calibration.json` | Per-avatar animation XYZ and held/back equipment scale/position adjustments. | Generated when F8 calibration sliders are saved. |
@@ -116,7 +117,7 @@ Paths below are relative to the game root. Missing optional files or an absent c
 | `BepInEx/config/ValheimVRM/physics_options.json` | Your avatar's physics sway weight; shared with participating viewers. | The mod when saving a slider change. |
 | `BepInEx/config/ValheimVRM/rendering_options.json` | Local rendering controls. | The mod when changing an option. |
 | `BepInEx/config/ValheimVRM/settings_ModelName.txt` | Optional model scale, offsets and equipment settings. | Created when F8 height offsets are saved; other settings may be added manually. |
-| `BepInEx/config/ValheimVRM/global_settings.txt` | Optional global settings, including the F8 picker switch. | The user; not auto-generated. |
+| `BepInEx/config/ValheimVRM/global_settings.txt` | Optional global settings, including the avatar picker switch. | The user; not auto-generated. |
 | `BepInEx/plugins/ValheimVRM/` | Plugin, shaders, docs, examples and licenses. | Extracting the plugin package. |
 
 For `MyAvatar.vrm`, copy `settings_Example.txt.example` from the plugin directory, rename it to `settings_MyAvatar.txt` and place it in the configuration directory above. Alternatively, create a plain text file containing only the settings you need:
@@ -132,7 +133,14 @@ Optional automatic matching still supports `CharacterName.vrm` and `___Default.v
 
 ## F8 avatar menu
 
-Use F8 while alive in a world. Close with F8, Esc or **Close**. The panel uses Chinese for a Chinese game language, and English otherwise.
+While alive in a world, press **F8** (the default) or click **VRM** in the upper-right button row of the **Tab** inventory. Close with the shortcut, **Esc** or **Close**. The panel uses Chinese for a Chinese game language, and English otherwise.
+
+To change the shortcut, exit the game, edit the BepInEx configuration file listed above, then restart the game. For a key combination, enter the main key first, such as `F9 + LeftShift`. Set the value to `None` to use the inventory button only. `EnableAvatarPicker=false` disables both entry points.
+
+```ini
+[UI]
+AvatarPickerHotkey = F8
+```
 
 - Click a model to switch. Choices persist per character across restarts and respawns. Import failure displays an error and retains the last usable appearance.
 - The game scans the model directory once at startup and does not scan it automatically afterward. Use **Refresh list** after adding/removing files. Restart after replacing a same-name file or editing model TXT settings.
@@ -263,7 +271,7 @@ to either MToon generation; existing model settings can keep `ModelBrightness=1`
 
 ### Server setup
 
-Install BepInEx 5 on the dedicated server, stop it, extract the complete `ValheimVRM-Server-2.0.7.zip` into its root and start it normally:
+Install BepInEx 5 on the dedicated server, stop it, extract the complete `ValheimVRM-Server-2.0.8.zip` into its root and start it normally:
 
 ```text
 Dedicated server/
@@ -307,7 +315,7 @@ Keep the old whole-file sharing option `EnableLegacyVrmSharing=false` in `global
 
 | Symptom | Check |
 | --- | --- |
-| F8 will not open | Enter a world, stay alive, close other menus, ensure `EnableAvatarPicker` is not false, and check plugin loading logs. |
+| Avatar picker will not open | Enter a world, stay alive, and check `AvatarPickerHotkey` or try the VRM button in the Tab inventory. Check `EnableAvatarPicker` and the plugin loading log. |
 | Empty list / new model missing | Put `.vrm` files directly in the model directory; Unity packages cannot load directly. Refresh, check custom launch scripts' working directory, and inspect scan errors in the log. |
 | Missing `settings_*.txt` or JSON | Loading still works. TXT is optional; saving F8 height offsets creates the current model TXT. JSON is generated when its corresponding choice is saved. |
 | Friends cannot see my switch | Check the server addon, both clients' F8 sync status and the receiver's matching model name/content. The server does not download models to players. |
@@ -349,7 +357,7 @@ dotnet run --project tests/AvatarSyncTests -c Release
 powershell -NoProfile -File tools/Build-ServerPackage.ps1 -ValheimPath $env:VALHEIM_INSTALL_PATH
 ```
 
-Outputs are `release/ValheimVRM-2.0.7.zip` and `release/ValheimVRM-Server-2.0.7.zip`. The client build cleans the release directory, so build it before packaging the server. Builds install into the game only with explicit `-p:InstallToGame=true`. Use a full build to embed rendering resources; `-t:Compile` alone is not a distributable build.
+Outputs are `release/ValheimVRM-2.0.8.zip` and `release/ValheimVRM-Server-2.0.8.zip`. The client build cleans the release directory, so build it before packaging the server. Builds install into the game only with explicit `-p:InstallToGame=true`. Use a full build to embed rendering resources; `-t:Compile` alone is not a distributable build.
 
 [Shader rebuilding](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/shaders/README.md) · [Dependency sources/licenses](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/Libs/README.md) · [Project license](https://github.com/Celeste-twinkle/valheim-vrm/blob/codex/public-release/LICENSE) · [Issues](https://github.com/Celeste-twinkle/valheim-vrm/issues)
 

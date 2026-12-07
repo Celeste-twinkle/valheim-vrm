@@ -1,4 +1,4 @@
-// F8 opens the local avatar picker. Set false to disable it.
+// Enables the local avatar picker shortcut and the VRM button in the Tab inventory.
 EnableAvatarPicker=true
 
 // Optional shared-folder sync uses the F8 checkbox and ValheimVRM.Server addon.

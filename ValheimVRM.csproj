@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
-		<Version>2.0.7</Version>
+		<Version>2.0.8</Version>
 		<InstallToGame Condition="'$(InstallToGame)' == ''">false</InstallToGame>
 		<TargetFramework>net471</TargetFramework>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -87,6 +87,7 @@
 		<Reference Include="UnityEngine.ImageConversionModule" HintPath="$(VALHEIM_MANAGED)/UnityEngine.ImageConversionModule.dll" />
 		-->
 		<Reference Include="UnityEngine.UI" HintPath="$(VALHEIM_MANAGED)/UnityEngine.UI.dll" />
+		<Reference Include="Unity.TextMeshPro" HintPath="$(VALHEIM_MANAGED)/Unity.TextMeshPro.dll" />
 
 		<!-- VRM -->
 		<Reference Include="VRM" HintPath="$(LIBS_MANAGED)/VRM.dll" />
